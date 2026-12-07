@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voter Eligibility</title>
+  <style>
+    table {
+      width: 50%;
+      margin: 20px auto;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .eligible {
+      color: green;
+      font-weight: bold;
+    }
+    .not-eligible {
+      color: red;
+      font-weight: bold;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    h1 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Voter Eligibility Check</h1>
+  <button onclick="getVoterDetails()">Check Voter Eligibility</button>
+  <div id="voterInfo"></div>
+
+  <script>
+    // Function to get voter details using prompt and display eligibility
+    function getVoterDetails() {
+      // Asking for voter's name and age
+      var voterName = prompt("Enter your name:");
+      var voterAge = prompt("Enter your age:");
+
+      // Convert age to a number
+      voterAge = parseInt(voterAge);
+
+      // Check if the voter is eligible to vote
+      var isEligible = (voterAge >= 18) ? "Eligible" : "Not Eligible";
+      var eligibilityClass = (isEligible === "Eligible") ? "eligible" : "not-eligible";
+
+      // Display the information in a table format
+      var voterTable = `
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Eligibility</th>
+          </tr>
+          <tr>
+            <td>${voterName}</td>
+            <td>${voterAge}</td>
+            <td class="${eligibilityClass}">${isEligible}</td>
+          </tr>
+        </table>
+      `;
+
+      // Insert the table into the webpage
+      document.getElementById("voterInfo").innerHTML = voterTable;
+    }
+  </script>
+</body>
+</html>

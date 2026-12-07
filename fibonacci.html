@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>fibonnaci</title>
+    </head>
+    <body>
+        <button onclick="fibonacci()">fibonnaci</button>
+        <div id="fib"></div>
+        <script>
+            function fibonacci(){
+                var num = prompt("Enter a number:");
+                var n= parseInt(num);
+                let fibseries=[];
+                let a=0,b=1;
+                while(a<=n)
+                {
+                    fibseries.push(a);
+                    let  next=a+b;
+                    a=b;
+                    b=next;
+                }
+                document.getElementById("fib").innerHTML=fibseries.join(",");
+            }
+        </script>
+    </body>
+</html>

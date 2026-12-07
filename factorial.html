@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>factorial</title>
+    </head>
+    <body>
+        <button onclick="fact()">factorial of a number</button>
+        <div id="fac"><p></p></div>
+        <script>
+            function fact(){
+                var num = prompt("Enter a number");
+                var n=parseInt(num);
+                var product=1;
+                for(var i=1;i<=n;i++)
+                {
+                    product*=i;
+                }
+                document.getElementById("fac").innerHTML=product;
+            }
+        </script>
+    </body>
+</html>
